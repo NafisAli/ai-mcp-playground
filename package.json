@@ -1,0 +1,27 @@
+{
+  "name": "ai-mcp-playground",
+  "version": "0.0.1",
+  "description": "MCP Playground Monorepo",
+  "keywords": [
+    "MCP",
+    "AI",
+    "Client",
+    "Server"
+  ],
+  "homepage": "https://github.com/NafisAli/ai-mcp-playground#readme",
+  "bugs": {
+    "url": "https://github.com/NafisAli/ai-mcp-playground/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NafisAli/ai-mcp-playground.git"
+  },
+  "license": "MIT",
+  "author": "Nafis Ali",
+  "devDependencies": {
+    "@eslint/js": "^9.34.0",
+    "eslint": "^9.34.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.40.0"
+  }
+}
