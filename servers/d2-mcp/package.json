@@ -1,0 +1,24 @@
+{
+  "name": "d2-mcp",
+  "version": "0.0.1",
+  "description": "MCP Server to access your Destiny 2 Information",
+  "module": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "dev": "tsx src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "MCP",
+    "AI"
+  ],
+  "author": "Nafis Ali",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.4",
+    "typescript": "^5.9.2"
+  }
+}
