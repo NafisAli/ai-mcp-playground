@@ -33,4 +33,6 @@ if (process.env.NODE_ENV !== 'production') {
   );
 }
 
-export default logger;
+export type Logger = typeof logger;
+
+export { logger };

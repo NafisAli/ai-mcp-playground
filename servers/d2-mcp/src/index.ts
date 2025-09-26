@@ -1,21 +1,21 @@
 process.env.NODE_ENV = process.env.NODE_ENV || 'development';
-
-import { server } from './mcp/server.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-
 import dotenv from 'dotenv';
 dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
 
+import express, { Request, Response } from 'express';
+import { server } from './mcp/server.js';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import cors from 'cors';
+
 import logger from './utils/logger.js';
 
-async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  logger.info('MCP server is running and connected via stdio transport.');
-  logger.info(`API Key: ${process.env.BUNGIE_API_KEY}`);
-}
+const app = express();
 
-main().catch((error) => {
-  logger.error('Fatal error in main():', error);
-  process.exit(1);
-});
+app.use(express.json());
+
+app.use(
+  cors({
+    origin: '*', // Allow all origins
+    exposedHeaders: ['Mcp-Session-Id'],
+  })
+);

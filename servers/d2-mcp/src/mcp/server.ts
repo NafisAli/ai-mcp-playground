@@ -12,7 +12,7 @@ import { z } from 'zod';
 import dotenv from 'dotenv';
 dotenv.config({ path: `.env.${process.env.NODE_ENV}` });
 
-import logger from '../utils/logger.js';
+import { logger } from '../utils/logger.js';
 
 // Create an MCP server
 const server = new McpServer({
@@ -20,6 +20,7 @@ const server = new McpServer({
   version: '1.0.0',
   capabilities: {
     tools: {},
+    logging: {},
   },
 });
 
